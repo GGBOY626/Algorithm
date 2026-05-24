@@ -17,8 +17,21 @@ package org.example.normalarray;
 public class L238_ProductOfArrayExceptSelf {
 
     public int[] productExceptSelf(int[] nums) {
-        // TODO: implement the solution
-        return new int[0];
+        int[] left = new int[nums.length];
+        left[0] = 1;
+        int res = 1;
+        for (int i = 1; i < nums.length; i++) {
+            res *= nums[i-1];
+            left[i] =  res;
+        }
+
+        int right_res = 1;
+        int n = nums.length-1;
+        for (int i = n-1; i >= 0; i--) {
+            right_res *= nums[i+1];
+            left[i]*= right_res;
+        }
+        return left;
     }
 
     public static void main(String[] args) {
